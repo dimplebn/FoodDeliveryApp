@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ember Eats — Premium food delivery. Crafted flavors delivered to your door. Browse gourmet dishes from the finest restaurants.">
+  <meta name="theme-color" content="#0F0B08">
+  <title>Ember Eats — Crafted Flavors, Delivered</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+       ============================================ -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <!-- Logo -->
+      <a href="#" class="nav-logo" id="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2C14 2 10 6 10 12C10 16 12 18 14 19V28C14 29.1 14.9 30 16 30C17.1 30 18 29.1 18 28V19C20 18 22 16 22 12C22 6 18 2 16 2Z" fill="currentColor"/>
+          <path d="M6 8C6 8 4 12 4 16C4 19 6 20 7 20.5V28C7 29.1 7.9 30 9 30C10.1 30 11 29.1 11 28V20.5C12 20 14 19 14 16C14 12 12 8 12 8" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <path d="M26 6V18M23 6V14M29 6V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+        </svg>
+        Ember Eats
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-links" id="nav-links">
+        <a href="#categories">Menu</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#popular">Popular</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#footer-section">Contact</a>
+      </div>
+
+      <!-- Desktop & Mobile Cart Actions -->
+      <div class="nav-actions">
+        <!-- Shopping Cart Trigger Button -->
+        <button class="btn-cart" id="nav-cart-btn" aria-label="Open cart">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <a href="#popular" class="btn-primary nav-cta desktop-only" id="nav-order-btn">Order Now</a>
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#categories">Menu</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#popular">Popular</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#footer-section">Contact</a>
+    <a href="#popular" class="btn-primary" id="mobile-order-btn" style="text-align:center; margin-top: 16px;">Order Now</a>
+  </div>
+
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero" id="hero">
+    <!-- Background Video -->
+    <video
+      class="hero-video"
+      id="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect fill='%230F0B08' width='1920' height='1080'/%3E%3C/svg%3E"
+      <!-- Local video sources for absolute reliability and performance -->
+      <source src="assets/video/burger-background.mp4" type="video/mp4">
+      <source src="assets/video/pizza-background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Canvas fallback — animated embers if video fails -->
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Dark Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <span class="label-text hero-label">Premium Food Delivery</span>
+      <h1 class="display-text hero-title">Crafted Flavors,<br>Delivered</h1>
+      <p class="body-text hero-subtitle">
+        From wood-fired ovens to your doorstep. Experience restaurant-quality dishes, curated by the city's finest chefs.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#popular" class="btn-primary" id="hero-explore-btn">Explore Menu</a>
+        <a href="#how-it-works" class="btn-secondary" id="hero-learn-btn">How It Works</a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="label-text">Scroll</span>
+      <div class="scroll-indicator-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       STATS BAR
+       ============================================ -->
+  <section class="stats-bar" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-count="2500">0</span>
+          <span class="stat-label label-text">Happy Customers</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number" data-count="180">0</span>
+          <span class="stat-label label-text">Restaurants</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number" data-count="850">0</span>
+          <span class="stat-label label-text">Dishes Available</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-number" data-count="25">0</span>
+          <span class="stat-label label-text">Min Avg Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       CATEGORIES SECTION
+       ============================================ -->
+  <section class="categories section" id="categories">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="section-header">
+        <span class="label-text reveal">Browse by Category</span>
+        <h2 class="h1 reveal reveal-delay-1">What Are You Craving?</h2>
+        <p class="body-text reveal reveal-delay-2">
+          From smoky grills to delicate sushi — find your next favorite meal.
+        </p>
+      </div>
+
+      <!-- Categories Grid -->
+      <div class="categories-grid">
+        <div class="category-card reveal reveal-delay-1" id="cat-pizza">
+          <div class="category-card-image">
+            <img src="assets/images/pizza.png" alt="Pizza category" loading="lazy">
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-name">Pizza</div>
+            <div class="category-card-count">48 dishes</div>
+          </div>
+        </div>
+
+        <div class="category-card reveal reveal-delay-2" id="cat-burgers">
+          <div class="category-card-image">
+            <img src="assets/images/burger.png" alt="Burger category" loading="lazy">
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-name">Burgers</div>
+            <div class="category-card-count">36 dishes</div>
+          </div>
+        </div>
+
+        <div class="category-card reveal reveal-delay-3" id="cat-sushi">
+          <div class="category-card-image">
+            <img src="assets/images/sushi.png" alt="Sushi category" loading="lazy">
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-name">Sushi</div>
+            <div class="category-card-count">52 dishes</div>
+          </div>
+        </div>
+
+        <div class="category-card reveal reveal-delay-4" id="cat-pasta">
+          <div class="category-card-image">
+            <img src="assets/images/pasta.png" alt="Pasta category" loading="lazy">
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-name">Pasta</div>
+            <div class="category-card-count">41 dishes</div>
+          </div>
+        </div>
+
+        <div class="category-card reveal reveal-delay-5" id="cat-salads">
+          <div class="category-card-image">
+            <img src="assets/images/salad.png" alt="Salad category" loading="lazy">
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-name">Salads</div>
+            <div class="category-card-count">29 dishes</div>
+          </div>
+        </div>
+
+        <div class="category-card reveal reveal-delay-6" id="cat-desserts">
+          <div class="category-card-image">
+            <img src="assets/images/dessert.png" alt="Dessert category" loading="lazy">
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-name">Desserts</div>
+            <div class="category-card-count">34 dishes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       POPULAR DISHES SECTION
+       ============================================ -->
+  <section class="popular-dishes section" id="popular">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="section-header">
+        <span class="label-text reveal">Curated Selection</span>
+        <h2 class="h1 reveal reveal-delay-1">Most Loved Dishes</h2>
+        <p class="body-text reveal reveal-delay-2">
+          Handpicked by our community. The dishes everyone keeps coming back for.
+        </p>
+      </div>
+
+      <!-- Dishes Grid -->
+      <div class="dishes-grid">
+
+        <!-- Dish 1 -->
+        <div class="dish-card reveal" id="dish-1">
+          <div class="dish-card-image">
+            <img src="assets/images/pizza.png" alt="Truffle Margherita pizza" loading="lazy">
+            <span class="dish-card-badge">Bestseller</span>
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="dish-card-restaurant">La Fornace</span>
+              <span class="dish-card-rating">
+                <span class="star">★</span> 4.9
+              </span>
+            </div>
+            <h3 class="dish-card-name">Truffle Margherita</h3>
+            <p class="dish-card-desc">Wood-fired with San Marzano tomatoes, buffalo mozzarella, and black truffle oil.</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price"><span class="currency">$</span>18</span>
+              <button class="btn-add-cart" id="add-dish-1" aria-label="Add Truffle Margherita to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 2 -->
+        <div class="dish-card reveal reveal-delay-1" id="dish-2">
+          <div class="dish-card-image">
+            <img src="assets/images/burger.png" alt="Wagyu Smash Burger" loading="lazy">
+            <span class="dish-card-badge">New</span>
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="dish-card-restaurant">Ember Grill</span>
+              <span class="dish-card-rating">
+                <span class="star">★</span> 4.8
+              </span>
+            </div>
+            <h3 class="dish-card-name">Wagyu Smash Burger</h3>
+            <p class="dish-card-desc">Double-stacked wagyu patties, aged cheddar, caramelized onions, house sauce.</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price"><span class="currency">$</span>24</span>
+              <button class="btn-add-cart" id="add-dish-2" aria-label="Add Wagyu Smash Burger to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 3 -->
+        <div class="dish-card reveal reveal-delay-2" id="dish-3">
+          <div class="dish-card-image">
+            <img src="assets/images/sushi.png" alt="Omakase Selection" loading="lazy">
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="dish-card-restaurant">Kaze Sushi</span>
+              <span class="dish-card-rating">
+                <span class="star">★</span> 4.9
+              </span>
+            </div>
+            <h3 class="dish-card-name">Omakase Selection</h3>
+            <p class="dish-card-desc">Chef's choice — 12 pieces of premium nigiri with seasonal fish and uni.</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price"><span class="currency">$</span>42</span>
+              <button class="btn-add-cart" id="add-dish-3" aria-label="Add Omakase Selection to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 4 -->
+        <div class="dish-card reveal reveal-delay-1" id="dish-4">
+          <div class="dish-card-image">
+            <img src="assets/images/pasta.png" alt="Truffle Fettuccine" loading="lazy">
+            <span class="dish-card-badge">Chef's Pick</span>
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="dish-card-restaurant">Osteria Notte</span>
+              <span class="dish-card-rating">
+                <span class="star">★</span> 4.7
+              </span>
+            </div>
+            <h3 class="dish-card-name">Truffle Fettuccine</h3>
+            <p class="dish-card-desc">Hand-rolled pasta with parmesan cream, wild mushrooms, and shaved truffle.</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price"><span class="currency">$</span>28</span>
+              <button class="btn-add-cart" id="add-dish-4" aria-label="Add Truffle Fettuccine to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 5 -->
+        <div class="dish-card reveal reveal-delay-2" id="dish-5">
+          <div class="dish-card-image">
+            <img src="assets/images/salad.png" alt="Mediterranean Bowl" loading="lazy">
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="dish-card-restaurant">Green & Grain</span>
+              <span class="dish-card-rating">
+                <span class="star">★</span> 4.6
+              </span>
+            </div>
+            <h3 class="dish-card-name">Mediterranean Bowl</h3>
+            <p class="dish-card-desc">Grilled chicken, quinoa, roasted peppers, feta, and tahini lemon dressing.</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price"><span class="currency">$</span>16</span>
+              <button class="btn-add-cart" id="add-dish-5" aria-label="Add Mediterranean Bowl to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 6 -->
+        <div class="dish-card reveal reveal-delay-3" id="dish-6">
+          <div class="dish-card-image">
+            <img src="assets/images/dessert.png" alt="Molten Chocolate Lava" loading="lazy">
+            <span class="dish-card-badge">Popular</span>
+          </div>
+          <div class="dish-card-body">
+            <div class="dish-card-meta">
+              <span class="dish-card-restaurant">Patisserie Noir</span>
+              <span class="dish-card-rating">
+                <span class="star">★</span> 4.9
+              </span>
+            </div>
+            <h3 class="dish-card-name">Molten Chocolate Lava</h3>
+            <p class="dish-card-desc">70% dark chocolate with a flowing center, served with vanilla bean gelato.</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price"><span class="currency">$</span>14</span>
+              <button class="btn-add-cart" id="add-dish-6" aria-label="Add Molten Chocolate Lava to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       HOW IT WORKS SECTION
+       ============================================ -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="section-header">
+        <span class="label-text reveal">Simple Process</span>
+        <h2 class="h1 reveal reveal-delay-1">How It Works</h2>
+        <p class="body-text reveal reveal-delay-2">
+          Three steps between you and a perfect meal.
+        </p>
+      </div>
+
+      <!-- Steps -->
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-number">01</div>
+          <span class="step-icon">🔍</span>
+          <h3 class="step-title">Browse & Choose</h3>
+          <p class="step-desc">Explore curated menus from top-rated restaurants. Filter by cuisine, rating, or mood.</p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-number">02</div>
+          <span class="step-icon">🛒</span>
+          <h3 class="step-title">Place Your Order</h3>
+          <p class="step-desc">Customize your meal, add special instructions, and check out in under 30 seconds.</p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-4">
+          <div class="step-number">03</div>
+          <span class="step-icon">🍽️</span>
+          <h3 class="step-title">Savor & Enjoy</h3>
+          <p class="step-desc">Track your order in real-time. Hot, fresh, and delivered to your door in minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       SPECIAL OFFER SECTION
+       ============================================ -->
+  <section class="special-offer section" id="special-offer">
+    <!-- Background Image -->
+    <div class="special-offer-bg">
+      <img src="assets/images/burger.png" alt="" loading="lazy" aria-hidden="true">
+    </div>
+
+    <div class="container">
+      <div class="special-offer-content">
+        <span class="offer-badge reveal">Limited Time</span>
+        <h2 class="h1 reveal reveal-delay-1">Your First Order Is On Us</h2>
+        <p class="body-text reveal reveal-delay-2">
+          Use code <strong style="color: var(--color-tertiary);">EMBER25</strong> at checkout for 25% off your first delivery. No minimum order required.
+        </p>
+        <a href="#popular" class="btn-primary reveal reveal-delay-3" id="offer-cta">Claim Your Offer</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       TESTIMONIALS SECTION
+       ============================================ -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="section-header">
+        <span class="label-text reveal">What People Say</span>
+        <h2 class="h1 reveal reveal-delay-1">Trusted by Thousands</h2>
+      </div>
+
+      <!-- Carousel -->
+      <div class="testimonials-carousel reveal reveal-delay-2">
+        <div class="testimonials-track" id="testimonials-track">
+
+          <!-- Slide 1 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">"</div>
+              <p class="testimonial-text">
+                The food arrives as if I'm sitting in the restaurant. The truffle fettuccine from Osteria Notte was absolutely divine. This isn't just delivery — it's an experience.
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">SR</div>
+                <span class="testimonial-name">Sarah R.</span>
+                <span class="testimonial-role label-text">Regular Customer</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">"</div>
+              <p class="testimonial-text">
+                I've tried every delivery app in the city. Ember Eats is the only one that makes me feel like I'm ordering from a premium concierge, not a vending machine.
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">MK</div>
+                <span class="testimonial-name">Marcus K.</span>
+                <span class="testimonial-role label-text">Food Critic</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">"</div>
+              <p class="testimonial-text">
+                The omakase arrived in perfect condition — each piece individually packed and labeled. The attention to detail is unlike anything I've seen from a delivery service.
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">AL</div>
+                <span class="testimonial-name">Aisha L.</span>
+                <span class="testimonial-role label-text">Sushi Enthusiast</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">"</div>
+              <p class="testimonial-text">
+                Ordered for a dinner party and every single guest asked where the food was from. Ember Eats turned a casual gathering into a gourmet event.
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">JT</div>
+                <span class="testimonial-name">James T.</span>
+                <span class="testimonial-role label-text">Loyal Member</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel Dots -->
+        <div class="carousel-dots" id="carousel-dots">
+          <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+          <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+          <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+          <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer" id="footer-section">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 2C14 2 10 6 10 12C10 16 12 18 14 19V28C14 29.1 14.9 30 16 30C17.1 30 18 29.1 18 28V19C20 18 22 16 22 12C22 6 18 2 16 2Z" fill="currentColor"/>
+              <path d="M6 8C6 8 4 12 4 16C4 19 6 20 7 20.5V28C7 29.1 7.9 30 9 30C10.1 30 11 29.1 11 28V20.5C12 20 14 19 14 16C14 12 12 8 12 8" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/>
+              <path d="M26 6V18M23 6V14M29 6V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+            </svg>
+            Ember Eats
+          </a>
+          <p class="body-text" style="margin-top: 16px;">
+            Premium food delivery for those who believe every meal should be memorable. From the city's finest kitchens to your table.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter / X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16h-4.267z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <div class="footer-links">
+            <a href="#categories">Browse Menu</a>
+            <a href="#popular">Popular Dishes</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#special-offer">Special Offers</a>
+            <a href="#testimonials">Reviews</a>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Support</h4>
+          <div class="footer-links">
+            <a href="#">Help Center</a>
+            <a href="#">Partner With Us</a>
+            <a href="#">Ride With Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Report an Issue</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Contact</h4>
+          <div class="footer-links">
+            <a href="mailto:hello@embereats.com">hello@embereats.com</a>
+            <a href="tel:+18001234567">+1 (800) 123-4567</a>
+            <a href="#">Live Chat</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p class="body-text">&copy; 2026 Ember Eats. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================
+       CART DRAWER & OVERLAYS
+       ============================================ -->
+  <!-- Cart Drawer Overlay -->
+  <div class="cart-overlay" id="cart-drawer-overlay" aria-hidden="true"></div>
+
+  <!-- Cart Drawer Panel -->
+  <div class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h3 class="h2" style="font-size: 1.5rem; margin: 0;">Your Cart</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close" aria-label="Close cart">&times;</button>
+    </div>
+    
+    <!-- Cart Items List Container -->
+    <div class="cart-drawer-items" id="cart-items-container">
+      <!-- Dynamic cart items will be injected here -->
+      <div class="cart-empty-state">
+        <span class="cart-empty-icon">🛒</span>
+        <p class="body-text">Your cart is empty.</p>
+        <a href="#popular" class="btn-primary" id="cart-empty-browse-btn">Explore Menu</a>
+      </div>
+    </div>
+
+    <!-- Cart Footer Section -->
+    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+      <div class="cart-summary-line">
+        <span class="body-text">Subtotal</span>
+        <span class="cart-summary-value" id="cart-subtotal">$0.00</span>
+      </div>
+      
+      <!-- Promo Code Section -->
+      <div class="cart-promo-section">
+        <input type="text" class="promo-input" id="promo-code-input" placeholder="Code: EMBER25" aria-label="Promo code">
+        <button class="btn-secondary promo-btn" id="promo-apply-btn">Apply</button>
+      </div>
+      <div class="promo-message" id="promo-message"></div>
+
+      <div class="cart-summary-line total-line">
+        <span class="body-text" style="color: var(--color-primary); font-weight: 600;">Total</span>
+        <span class="cart-summary-value" id="cart-total">$0.00</span>
+      </div>
+
+      <button class="btn-primary checkout-btn" id="cart-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal Overlay -->
+  <div class="modal-overlay" id="checkout-modal-overlay" aria-hidden="true">
+    <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="checkout-modal-close" aria-label="Close modal">&times;</button>
+      <h3 class="h2" id="modal-title" style="margin-bottom: 24px;">Checkout</h3>
+      
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-group">
+          <label for="checkout-name" class="label-text">Delivery Name</label>
+          <input type="text" id="checkout-name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="checkout-address" class="label-text">Delivery Address</label>
+          <textarea id="checkout-address" required placeholder="123 Whisky St, Barrel Oak Apt 4B"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="checkout-phone" class="label-text">Phone Number</label>
+          <input type="tel" id="checkout-phone" required placeholder="+1 (555) 123-4567">
+        </div>
+        <div class="form-group">
+          <label class="label-text">Payment Method</label>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="cod" checked>
+              <span>Cash on Delivery</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="card">
+              <span>Credit Card (Mock)</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary place-order-btn">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Status Modal Overlay (Post Checkout) -->
+  <div class="modal-overlay" id="order-status-overlay" aria-hidden="true">
+    <div class="checkout-modal order-status-modal" role="dialog" aria-modal="true" aria-labelledby="status-title">
+      <div class="success-icon">✓</div>
+      <h3 class="h2" id="status-title">Order Placed!</h3>
+      <p class="body-text order-id-text" style="color: var(--color-secondary); font-size: 0.9rem; margin-bottom: 20px;">Order ID: <span id="order-id-val">#EE-9842</span></p>
+      
+      <!-- Delivery Progress Indicator -->
+      <div class="delivery-progress-container">
+        <div class="progress-line">
+          <div class="progress-line-fill" id="order-progress-fill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="progress-step active" id="step-received">
+            <span class="step-dot"></span>
+            <span class="label-text step-label">Received</span>
+          </div>
+          <div class="progress-step" id="step-preparing">
+            <span class="step-dot"></span>
+            <span class="label-text step-label">Preparing</span>
+          </div>
+          <div class="progress-step" id="step-delivering">
+            <span class="step-dot"></span>
+            <span class="label-text step-label">Delivering</span>
+          </div>
+          <div class="progress-step" id="step-arrived">
+            <span class="step-dot"></span>
+            <span class="label-text step-label">Arrived</span>
+          </div>
+        </div>
+      </div>
+      
+      <p class="body-text status-message" id="order-status-message">Chef is crafting your wood-fired selections...</p>
+      
+      <button class="btn-primary status-close-btn" id="order-status-close-btn">Done</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
